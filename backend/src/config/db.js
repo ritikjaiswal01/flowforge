@@ -8,6 +8,8 @@ export const connectDB = async () => {
     throw new Error("MONGO_URI is required");
   }
 
-  await mongoose.connect(uri);
+  await mongoose.connect(uri, {
+    serverSelectionTimeoutMS: 8000
+  });
   console.log("MongoDB connected");
 };

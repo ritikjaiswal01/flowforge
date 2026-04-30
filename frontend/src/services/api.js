@@ -1,7 +1,8 @@
 import axios from "axios";
 
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+  timeout: 10000
 });
 
 api.interceptors.request.use((config) => {
@@ -15,7 +16,10 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
-    const message = error.response?.data?.message || "Something went wrong";
+    const message =
+      error.code === "ECONNABORTED"
+        ? "Server is taking too long. Please check if backend and MongoDB are running."
+        : error.response?.data?.message || "Something went wrong";
     return Promise.reject(new Error(message));
   }
 );

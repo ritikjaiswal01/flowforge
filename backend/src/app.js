@@ -1,5 +1,6 @@
 import cors from "cors";
 import express from "express";
+import mongoose from "mongoose";
 import morgan from "morgan";
 import authRoutes from "./routes/authRoutes.js";
 import projectRoutes from "./routes/projectRoutes.js";
@@ -27,6 +28,17 @@ app.use(morgan("dev"));
 
 app.get("/", (_req, res) => {
   res.json({ status: "ok", app: "FlowForge API" });
+});
+
+app.get("/api/health", (_req, res) => {
+  const dbReady = mongoose.connection.readyState === 1;
+
+  res.status(dbReady ? 200 : 503).json({
+    status: dbReady ? "ok" : "degraded",
+    app: "FlowForge API",
+    database: dbReady ? "connected" : "disconnected",
+    uptime: Math.round(process.uptime())
+  });
 });
 
 app.use("/api/auth", authRoutes);

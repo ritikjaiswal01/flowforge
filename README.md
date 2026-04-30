@@ -46,6 +46,22 @@ npm run dev
 
 The API runs at `http://localhost:5000`.
 
+Important: MongoDB must be running before starting the backend.
+
+For local MongoDB, use:
+
+```env
+MONGO_URI=mongodb://127.0.0.1:27017/flowforge
+```
+
+For submission/deployment, use MongoDB Atlas:
+
+```env
+MONGO_URI=mongodb+srv://USERNAME:PASSWORD@cluster.mongodb.net/flowforge
+```
+
+Do not keep `127.0.0.1` in deployed backend environment variables because reviewers cannot access your local machine database.
+
 Seed credentials:
 
 - Admin: `admin@flowforge.dev` / `password123`
@@ -109,7 +125,7 @@ Tasks:
 1. Create a Railway project.
 2. Add a MongoDB database or use MongoDB Atlas.
 3. Set environment variables:
-   - `MONGO_URI`
+   - `MONGO_URI` with a MongoDB Atlas connection string, not `127.0.0.1`
    - `JWT_SECRET`
    - `CLIENT_URL`
    - `PORT`
