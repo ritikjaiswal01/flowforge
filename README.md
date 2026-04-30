@@ -120,6 +120,12 @@ Tasks:
 
 ## Deployment
 
+Submission links:
+
+- Live Frontend: add Vercel URL after deployment
+- Backend API: add Railway URL after deployment
+- GitHub: https://github.com/ritikjaiswal01/flowforge
+
 ### Railway Backend
 
 1. Create a Railway project.

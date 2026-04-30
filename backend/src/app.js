@@ -9,7 +9,11 @@ import { errorHandler, notFound } from "./middleware/errorMiddleware.js";
 
 const app = express();
 
-const allowedOrigins = [process.env.CLIENT_URL, "http://localhost:5173", "http://localhost:5174"].filter(Boolean);
+const allowedOrigins = [
+  ...(process.env.CLIENT_URL || "").split(",").map((origin) => origin.trim()).filter(Boolean),
+  "http://localhost:5173",
+  "http://localhost:5174"
+];
 const localViteOrigin = /^http:\/\/(localhost|127\.0\.0\.1):517\d$/;
 
 app.use(
