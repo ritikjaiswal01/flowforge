@@ -1,6 +1,7 @@
-import { BarChart3, Columns3, LogOut, Sparkles } from "lucide-react";
+import { BarChart3, Columns3, LogOut } from "lucide-react";
 import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import BrandMark from "./BrandMark";
 import { useAuth } from "../context/AuthContext";
 import { useData } from "../context/DataContext";
 
@@ -19,20 +20,10 @@ const AppLayout = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f6f8f5] text-ink">
-      <header className="sticky top-0 z-20 border-b border-black/5 bg-white/85 backdrop-blur-xl">
+    <div className="min-h-screen bg-app text-ink">
+      <header className="sticky top-0 z-20 border-b border-black/5 bg-white/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3">
-            <div className="grid h-11 w-11 place-items-center rounded-lg bg-ink text-white shadow-glow">
-              <Sparkles size={20} />
-            </div>
-            <div>
-              <p className="text-lg font-bold tracking-tight">FlowForge</p>
-              <p className="text-xs font-medium uppercase tracking-[0.24em] text-slate-500">
-                Work Intelligence
-              </p>
-            </div>
-          </div>
+          <BrandMark />
 
           <nav className="hidden items-center rounded-lg bg-slate-100 p-1 md:flex">
             <NavLink to="/" className={({ isActive }) => `nav-link ${isActive ? "nav-link-active" : ""}`}>
@@ -46,7 +37,7 @@ const AppLayout = () => {
           </nav>
 
           <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
+            <div className="hidden rounded-lg border border-black/5 bg-slate-50 px-3 py-2 text-right sm:block">
               <p className="text-sm font-semibold">{user?.name}</p>
               <p className="text-xs text-slate-500">{user?.role}</p>
             </div>

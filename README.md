@@ -66,9 +66,27 @@ The app runs at `http://localhost:5173`.
 
 Auth:
 
-- `POST /api/auth/signup`
+- `POST /api/auth/signup/send-otp`
+- `POST /api/auth/signup/verify`
 - `POST /api/auth/login`
 - `GET /api/auth/me`
+
+## Email OTP Setup
+
+Signup uses email OTP verification. For local development, if SMTP is not configured, the backend prints and returns the OTP so the flow can still be tested.
+
+To send real emails, add SMTP values in `backend/.env`:
+
+```env
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_SECURE=false
+SMTP_USER=your-email@gmail.com
+SMTP_PASS=your-google-app-password
+SMTP_FROM=your-email@gmail.com
+```
+
+For Gmail, use a Google App Password instead of your normal Gmail password.
 
 Projects:
 

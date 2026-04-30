@@ -29,10 +29,20 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const signup = async (values) => {
+  const sendSignupOtp = async (values) => {
     setAuthLoading(true);
     try {
-      const { data } = await api.post("/auth/signup", values);
+      const { data } = await api.post("/auth/signup/send-otp", values);
+      return data;
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const verifySignupOtp = async (values) => {
+    setAuthLoading(true);
+    try {
+      const { data } = await api.post("/auth/signup/verify", values);
       persistSession(data);
       return data.user;
     } finally {
@@ -48,7 +58,16 @@ export const AuthProvider = ({ children }) => {
   };
 
   const value = useMemo(
-    () => ({ user, token, isAuthenticated: Boolean(token), authLoading, login, signup, logout }),
+    () => ({
+      user,
+      token,
+      isAuthenticated: Boolean(token),
+      authLoading,
+      login,
+      sendSignupOtp,
+      verifySignupOtp,
+      logout
+    }),
     [user, token, authLoading]
   );
 

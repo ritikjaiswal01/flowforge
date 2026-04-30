@@ -1,10 +1,11 @@
 import express from "express";
-import { login, me, signup } from "../controllers/authController.js";
+import { login, me, sendSignupOtp, verifySignupOtp } from "../controllers/authController.js";
 import { authMiddleware } from "../middleware/authMiddleware.js";
 
 const router = express.Router();
 
-router.post("/signup", signup);
+router.post("/signup/send-otp", sendSignupOtp);
+router.post("/signup/verify", verifySignupOtp);
 router.post("/login", login);
 router.get("/me", authMiddleware, me);
 

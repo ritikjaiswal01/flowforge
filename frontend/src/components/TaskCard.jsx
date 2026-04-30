@@ -1,4 +1,4 @@
-import { CalendarDays, Trash2 } from "lucide-react";
+import { CalendarDays, GripVertical, Trash2, UserRound } from "lucide-react";
 import { isOverdue, priorityClass, prettyDate } from "../utils/taskUtils";
 
 const TaskCard = ({ task, onDelete, draggable, onDragStart }) => {
@@ -9,11 +9,15 @@ const TaskCard = ({ task, onDelete, draggable, onDragStart }) => {
       draggable={draggable}
       onDragStart={onDragStart}
       className={`group rounded-lg border bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-soft ${
-        overdue ? "border-red-200 ring-2 ring-red-100" : "border-black/5"
+        overdue ? "border-red-200 ring-2 ring-red-100" : "border-black/5 hover:border-teal-100"
       }`}
     >
       <div className="mb-3 flex items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
+          <div className="mb-2 flex items-center gap-1 text-slate-300">
+            <GripVertical size={14} />
+            <span className="h-1.5 w-1.5 rounded-full bg-forge" />
+          </div>
           <h3 className="font-bold leading-snug">{task.title}</h3>
           <p className="mt-1 line-clamp-2 text-sm leading-5 text-slate-500">{task.description}</p>
         </div>
@@ -33,7 +37,10 @@ const TaskCard = ({ task, onDelete, draggable, onDragStart }) => {
         {overdue && <span className="badge bg-red-100 text-red-700">Overdue</span>}
       </div>
       <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-        <span className="font-semibold">{task.assignedTo?.name || "Unassigned"}</span>
+        <span className="flex min-w-0 items-center gap-1 font-semibold">
+          <UserRound size={13} />
+          <span className="truncate">{task.assignedTo?.name || "Unassigned"}</span>
+        </span>
         <span className="flex items-center gap-1">
           <CalendarDays size={13} />
           {prettyDate(task.dueDate)}
